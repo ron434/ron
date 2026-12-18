@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# local secrets
+.env
+
+# logs and OS noise
+*.log
+npm-debug.log*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# editor folders
+.vscode/
+.idea/
+
+# temp files
+*.tmp
+
+# Note: data/ (db.json + uploads) is tracked on purpose.
+# It is the site's live content, and keeping it in the repository lets a
+# free host with an ephemeral disk (Render free) restore it after sleeping
+# or redeploying. See "Publishing it on the internet" in README.md.

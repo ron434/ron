@@ -1,0 +1,25 @@
+{
+  "name": "ron-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ron — a minimalist home for learned skills and freely shared files.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:assets": "node scripts/fetch-fonts.js && node scripts/optimize-images.js && node scripts/generate-resources.js",
+    "reset:data": "node scripts/reset-data.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.1",
+    "sharp": "^0.34.2"
+  },
+  "devDependencies": {
+    "pdf-to-png-converter": "^4.3.0",
+    "pdfkit": "^0.16.0"
+  }
+}

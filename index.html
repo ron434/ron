@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ron — I learn. I make. I share.</title>
+  <meta name="description" content="Ron's personal corner of the internet: the skills he's learned and a free library of useful files for everyone. No sign-up, no paywall.">
+  <meta name="author" content="Ron">
+  <meta name="theme-color" content="#F4F0E7">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ron — I learn. I make. I share.">
+  <meta property="og:description" content="Skills I've learned and useful files — free for everyone.">
+  <meta property="og:image" content="/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ron — I learn. I make. I share.">
+  <meta name="twitter:description" content="Skills I've learned and useful files — free for everyone.">
+  <meta name="twitter:image" content="/assets/og-cover.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/og-cover.png">
+
+  <link rel="preload" as="image" href="/assets/ron-portrait-1080.webp"
+        imagesrcset="/assets/ron-portrait-540.webp 540w, /assets/ron-portrait-810.webp 810w, /assets/ron-portrait-1080.webp 1080w"
+        imagesizes="(max-width: 960px) 86vw, 38vw">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Icon sprite (every icon on the page references these symbols) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.7A17.3 17.3 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-4.5-4.5L6 20"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h16"/><path d="M4 16h16"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15"/><path d="M20 20v-5h-5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.3c.7 5.4 3.9 8.6 9.3 9.3v.8c-5.4.7-8.6 3.9-9.3 9.3h-.8c-.7-5.4-3.9-8.6-9.3-9.3v-.8c5.4-.7 8.6-3.9 9.3-9.3Z" fill="currentColor"/></symbol>
+      <!-- skill icons -->
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m22 8-6 4 6 4Z"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5c.5 3.8 2.7 6 6.5 6.5-3.8.5-6 2.7-6.5 6.5-.5-3.8-2.7-6-6.5-6.5 3.8-.5 6-2.7 6.5-6.5Z"/><path d="M19 14.5c.3 1.9 1.3 2.9 3.2 3.2-1.9.3-2.9 1.3-3.2 3.2-.3-1.9-1.3-2.9-3.2-3.2 1.9-.3 2.9-1.3 3.2-3.2Z"/><path d="M5 15.5c.2 1.5 1 2.3 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.2 2.3-1 2.5-2.5Z"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="16" y="9" width="3" height="8" rx="1"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a1.9 1.9 0 0 0 0-3.8H12a2.2 2.2 0 0 1 0-4.4h4.5A4.5 4.5 0 0 0 21 8.3C21 5.2 17 3 12 3Z"/><circle cx="7.6" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10.3" cy="7.4" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="7.4" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.4-.4-2.3Z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Ron — back to top">
+        <span data-bind="name">Ron</span><span class="brand-dot">.</span>
+      </a>
+
+      <div class="nav-links" aria-label="Sections">
+        <a class="nav-link" href="#about" data-nav="about">About</a>
+        <a class="nav-link" href="#skills" data-nav="skills">Skills</a>
+        <a class="nav-link" href="#library" data-nav="library">Library</a>
+        <a class="nav-link" href="#contact" data-nav="contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="studio-trigger" id="openStudioBtn" type="button" aria-label="Open Studio">
+          <svg class="icon"><use href="#i-lock"></use></svg>
+          <span id="studioTriggerLabel">Studio</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a class="mobile-link" href="#about">About</a>
+      <a class="mobile-link" href="#skills">Skills</a>
+      <a class="mobile-link" href="#library">Library</a>
+      <a class="mobile-link" href="#contact">Contact</a>
+      <button class="mobile-link mobile-studio" type="button" data-open-studio>
+        <svg class="icon"><use href="#i-lock"></use></svg> Studio
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Hello, I'm <span data-bind="name">Ron</span></span>
+            <span class="eyebrow-sep" aria-hidden="true"></span>
+            <span data-bind="role">Lifelong learner · Builder · Sharer</span>
+          </p>
+
+          <h1 class="hero-title" aria-label="I learn. I make. I share.">
+            <span class="hero-line" aria-hidden="true"><span>I learn.</span></span>
+            <span class="hero-line hero-line-2" aria-hidden="true">
+              <span>I <em>make<svg class="scribble" viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C28 3.5 58 11 88 6.5c23-3.5 46-2.5 69 1.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></em>.</span>
+            </span>
+            <span class="hero-line hero-line-3" aria-hidden="true"><span>I share<span class="clay">.</span></span></span>
+          </h1>
+
+          <p class="hero-intro reveal delay-3" data-bind="intro">Welcome to my little corner of the internet — where I keep track of what I've learned and share useful files that anyone can download, for free.</p>
+
+          <div class="hero-actions reveal delay-4">
+            <a href="#library" class="btn btn-primary">
+              Explore the library
+              <svg class="icon"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <a href="#about" class="btn btn-ghost">
+              More about me
+              <span class="btn-orb" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+            </a>
+          </div>
+
+          <dl class="hero-stats reveal delay-5">
+            <div class="stat">
+              <dt>Skills learned</dt>
+              <dd id="statSkills">06</dd>
+            </div>
+            <div class="stat">
+              <dt>Free files</dt>
+              <dd id="statFiles">04</dd>
+            </div>
+            <div class="stat">
+              <dt>Curiosity</dt>
+              <dd class="stat-infinity" aria-label="Endless">∞</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="shape shape-sky" aria-hidden="true"></div>
+          <div class="shape shape-sand" aria-hidden="true"></div>
+          <div class="hero-dots" aria-hidden="true"></div>
+
+          <figure class="portrait-wrap">
+            <img id="portraitImg" class="portrait-img"
+                 src="/assets/ron-portrait-1080.webp"
+                 srcset="/assets/ron-portrait-540.webp 540w, /assets/ron-portrait-810.webp 810w, /assets/ron-portrait-1080.webp 1080w"
+                 sizes="(max-width: 960px) 86vw, 38vw"
+                 width="1080" height="1350"
+                 alt="Portrait of Ron in sunglasses and a sand-coloured jacket, arms folded, under a clear blue sky."
+                 fetchpriority="high" decoding="async">
+          </figure>
+
+          <div class="badge-rotor" aria-hidden="true">
+            <svg class="rotor-svg" viewBox="0 0 120 120">
+              <defs>
+                <path id="badgeCircle" d="M 60,60 m -43,0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"></path>
+              </defs>
+              <text class="rotor-text">
+                <textPath href="#badgeCircle" startOffset="0">LEARN · MAKE · SHARE · LEARN · MAKE · SHARE · </textPath>
+              </text>
+            </svg>
+            <svg class="rotor-star"><use href="#i-star"></use></svg>
+          </div>
+
+          <aside class="now-card" id="nowCard" aria-label="Currently learning">
+            <span class="now-label"><span class="status-dot" aria-hidden="true"></span>Currently learning</span>
+            <p class="now-text" data-bind="currentlyLearning">Building calm, useful things for the web</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="hero-foot container" aria-hidden="true">
+        <span class="scroll-line"></span>
+        <span>Scroll to explore</span>
+        <span class="hero-foot-note">Free files inside — no sign-up, ever</span>
+      </div>
+    </section>
+
+    <!-- ============================== MARQUEE ============================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section about" id="about">
+      <div class="container">
+        <p class="section-label reveal"><span class="label-num">01</span> About</p>
+
+        <div class="about-grid">
+          <aside class="about-aside reveal">
+            <div class="now-mini" id="nowMini">
+              <span class="now-mini-label">Right now</span>
+              <p data-bind="currentlyLearning">Building calm, useful things for the web</p>
+            </div>
+            <p class="about-location" id="aboutLocation">
+              <svg class="icon"><use href="#i-pin"></use></svg>
+              <span data-bind="location">Somewhere under open skies</span>
+            </p>
+            <div class="about-stamp" aria-hidden="true">
+              <span>Est.</span><span>2026</span>
+            </div>
+          </aside>
+
+          <div class="about-main">
+            <h2 class="about-statement reveal">A quiet place for the things I learn — and the <em>files worth passing on.</em></h2>
+            <div class="about-body reveal delay-1" id="aboutBody">
+              <p>I'm Ron — someone who learns best by doing, breaking things, and trying again. This site is my digital notebook: a place to keep the skills I'm building and the resources I've made along the way.</p>
+              <p>I believe useful things get better when they're shared. So everything in the library is free to download — take what helps, skip what doesn't, and pass it on if you think someone else could use it.</p>
+            </div>
+            <blockquote class="about-manifesto reveal delay-2">
+              <span class="manifesto-mark" aria-hidden="true"><svg class="icon"><use href="#i-star"></use></svg></span>
+              <p>Learn generously.<br>Share simply.</p>
+              <span class="manifesto-sign">— Ron</span>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <p class="section-label reveal"><span class="label-num">02</span> Skills</p>
+            <h2 class="section-title reveal">Things I've <em>learned.</em></h2>
+          </div>
+          <div class="section-side reveal delay-1">
+            <p>An honest snapshot of what I'm building, practicing and exploring. The list keeps growing — that's the point.</p>
+            <button class="btn btn-small admin-only" data-action="add-skill" type="button">
+              <svg class="icon"><use href="#i-plus"></use></svg> Add a skill
+            </button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid" aria-live="polite">
+          <div class="skeleton skeleton-skill" aria-hidden="true"></div>
+          <div class="skeleton skeleton-skill" aria-hidden="true"></div>
+          <div class="skeleton skeleton-skill" aria-hidden="true"></div>
+        </div>
+        <noscript><p class="noscript-note">Enable JavaScript to see Ron's skills and free library.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============================== QUOTE BAND ============================== -->
+    <section class="quote-band-wrap" aria-label="A note from Ron">
+      <div class="container">
+        <div class="quote-band reveal">
+          <div class="quote-glow glow-one" aria-hidden="true"></div>
+          <div class="quote-glow glow-two" aria-hidden="true"></div>
+          <span class="quote-kicker"><svg class="icon"><use href="#i-star"></use></svg> A note to myself</span>
+          <blockquote>“The more I learn, the more I realize there is to <em>share.</em>”</blockquote>
+          <cite>— Ron</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LIBRARY ============================== -->
+    <section class="section library" id="library">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <p class="section-label reveal"><span class="label-num">03</span> Free library</p>
+            <h2 class="section-title reveal">Useful files.<br><em>Free for everyone.</em></h2>
+          </div>
+          <div class="section-side reveal delay-1">
+            <p>Notes, templates and little toolkits I've made while learning. No sign-up, no paywall — just download whatever helps.</p>
+            <button class="btn btn-small admin-only" data-action="upload-file" type="button">
+              <svg class="icon"><use href="#i-upload"></use></svg> Upload a file
+            </button>
+          </div>
+        </div>
+
+        <div class="library-toolbar reveal">
+          <label class="search-box" for="librarySearch">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input id="librarySearch" type="search" placeholder="Search files…" autocomplete="off" aria-label="Search the library">
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+              <svg class="icon"><use href="#i-x"></use></svg>
+            </button>
+          </label>
+          <div class="filter-pills" id="filterPills" role="group" aria-label="Filter files by category"></div>
+          <label class="sort-box">
+            <span class="sr-only">Sort files</span>
+            <select id="sortSelect" aria-label="Sort files">
+              <option value="newest">Newest first</option>
+              <option value="popular">Most downloaded</option>
+              <option value="az">Title A–Z</option>
+            </select>
+            <svg class="icon"><use href="#i-chevron-down"></use></svg>
+          </label>
+        </div>
+
+        <p class="library-count" id="libraryCount" aria-live="polite">Loading the library…</p>
+
+        <div class="files-grid" id="filesGrid" aria-live="polite">
+          <div class="skeleton skeleton-file" aria-hidden="true"></div>
+          <div class="skeleton skeleton-file" aria-hidden="true"></div>
+          <div class="skeleton skeleton-file" aria-hidden="true"></div>
+        </div>
+
+        <div class="library-empty" id="libraryEmpty" hidden></div>
+
+        <div class="library-foot reveal">
+          <p><span class="pulse-green" aria-hidden="true"></span> Everything here is free to download, use and share.</p>
+          <a href="#contact" class="text-link">Have a file suggestion? Tell me <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="section-label reveal"><span class="label-num">04</span> Say hello</p>
+          <h2 class="contact-title reveal">Have a question, an idea, or just want to <em>say hi?</em></h2>
+          <p class="contact-sub reveal delay-1">My inbox is always open — whether it's about something I shared or something you're learning too, I'd love to hear from you.</p>
+        </div>
+
+        <div class="contact-card reveal delay-1">
+          <div class="contact-card-top">
+            <span class="contact-card-label">The best way to reach me</span>
+            <svg class="icon contact-star" aria-hidden="true"><use href="#i-star"></use></svg>
+          </div>
+          <a id="contactEmailLink" class="contact-email" href="mailto:hello@ron.studio">
+            <span data-bind="email">hello@ron.studio</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <div class="contact-actions">
+            <button class="btn btn-primary" id="copyEmailBtn" type="button">
+              <svg class="icon"><use href="#i-copy"></use></svg> Copy email
+            </button>
+            <span class="contact-note" id="contactNote">No forms, no spam — just email.</span>
+          </div>
+          <div class="contact-card-foot">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to good conversations &amp; useful collaborations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-tag">A small corner of the internet for <em>learning out loud.</em></p>
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <span class="footer-col-title">Explore</span>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#library">Library</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div>
+            <span class="footer-col-title">More</span>
+            <a id="footerEmail" href="mailto:hello@ron.studio">Email me</a>
+            <button class="footer-link-btn" type="button" data-open-studio>Studio</button>
+            <a href="#library">Free files</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        <span data-bind="name">Ron</span><span class="clay">.</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> <span data-bind="name">Ron</span>. Made simply, shared freely.</p>
+        <a href="#top" class="back-top">Back to top <svg class="icon"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================== STUDIO BAR (only when signed in) ============================== -->
+  <div class="admin-bar" id="adminBar" hidden>
+    <span class="admin-bar-status"><span class="status-dot" aria-hidden="true"></span>Studio mode</span>
+    <span class="admin-bar-sep" aria-hidden="true"></span>
+    <button type="button" data-action="upload-file"><svg class="icon"><use href="#i-upload"></use></svg> Upload file</button>
+    <button type="button" data-action="add-skill"><svg class="icon"><use href="#i-plus"></use></svg> Add skill</button>
+    <button type="button" data-action="edit-profile"><svg class="icon"><use href="#i-user"></use></svg> Edit profile</button>
+    <span class="admin-bar-sep" aria-hidden="true"></span>
+    <button type="button" data-action="logout" class="admin-bar-exit">Exit</button>
+  </div>
+
+  <!-- Shared modal + toast containers -->
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "settings": {
+    "name": "Ron",
+    "role": "Lifelong learner · Builder · Sharer",
+    "intro": "Welcome to my little corner of the internet — where I keep track of what I've learned and share useful files that anyone can download, for free.",
+    "about": "I'm Ron — someone who learns best by doing, breaking things, and trying again. This site is my digital notebook: a place to keep the skills I'm building and the resources I've made along the way.\n\nI believe useful things get better when they're shared. So everything in the library is free to download — take what helps, skip what doesn't, and pass it on if you think someone else could use it.",
+    "currentlyLearning": "Building calm, useful things for the web",
+    "email": "hello@ron.studio",
+    "location": "Somewhere under open skies",
+    "portrait": "/assets/ron-portrait-1080.webp"
+  },
+  "skills": [
+    {
+      "id": "skl_web",
+      "title": "Web Development",
+      "description": "Building clean, responsive websites — from the first wireframe to the small details that make a page feel right.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "level": "Confident",
+      "color": "sky",
+      "icon": "code",
+      "createdAt": "2026-12-10T09:00:00.000Z"
+    },
+    {
+      "id": "skl_design",
+      "title": "Visual Design",
+      "description": "Turning rough ideas into simple, intentional visuals: layouts, type pairings, colour and brand touches.",
+      "tags": [
+        "Layout",
+        "Typography",
+        "Branding"
+      ],
+      "level": "Practicing",
+      "color": "clay",
+      "icon": "pen",
+      "createdAt": "2026-12-10T09:05:00.000Z"
+    },
+    {
+      "id": "skl_video",
+      "title": "Video Editing",
+      "description": "Shaping raw clips into stories that hold attention — pacing, sound, captions and clean colour.",
+      "tags": [
+        "Premiere Pro",
+        "CapCut",
+        "Storytelling"
+      ],
+      "level": "Practicing",
+      "color": "moss",
+      "icon": "video",
+      "createdAt": "2026-12-10T09:10:00.000Z"
+    },
+    {
+      "id": "skl_ai",
+      "title": "AI Tools",
+      "description": "Using AI as a thinking partner: learning faster, writing clearer and automating the repetitive parts.",
+      "tags": [
+        "Prompting",
+        "Automation",
+        "Research"
+      ],
+      "level": "Confident",
+      "color": "sand",
+      "icon": "sparkles",
+      "createdAt": "2026-12-10T09:15:00.000Z"
+    },
+    {
+      "id": "skl_content",
+      "title": "Content Creation",
+      "description": "Explaining useful things in a human way — short posts, scripts and visuals that people actually finish.",
+      "tags": [
+        "Writing",
+        "Storytelling",
+        "Social"
+      ],
+      "level": "Practicing",
+      "color": "pine",
+      "icon": "camera",
+      "createdAt": "2026-12-10T09:20:00.000Z"
+    },
+    {
+      "id": "skl_productivity",
+      "title": "Productivity",
+      "description": "Turning scattered notes and tasks into simple systems that are easy to keep using.",
+      "tags": [
+        "Notion",
+        "Planning",
+        "Systems"
+      ],
+      "level": "Exploring",
+      "color": "oat",
+      "icon": "target",
+      "createdAt": "2026-12-10T09:25:00.000Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_html_css",
+      "title": "HTML & CSS Quick Reference",
+      "description": "A two-page cheat sheet of everyday HTML structure, CSS selectors, Flexbox, Grid and responsive basics.",
+      "category": "Guide",
+      "originalName": "HTML-CSS-Quick-Reference.pdf",
+      "storedName": "html-css-quick-reference.pdf",
+      "ext": "pdf",
+      "size": 7965,
+      "downloads": 0,
+      "createdAt": "2026-12-17T08:15:00.000Z"
+    },
+    {
+      "id": "res_daily_planner",
+      "title": "The 5-Minute Daily Planner",
+      "description": "A calm, one-page reset to choose what matters, block your time and close the day with intention.",
+      "category": "Template",
+      "originalName": "5-Minute-Daily-Planner.pdf",
+      "storedName": "5-minute-daily-planner.pdf",
+      "ext": "pdf",
+      "size": 3565,
+      "downloads": 0,
+      "createdAt": "2026-12-17T08:10:00.000Z"
+    },
+    {
+      "id": "res_ai_prompts",
+      "title": "AI Prompt Starter Pack",
+      "description": "Ten clear, reusable prompts for learning faster, writing better, planning your week and making decisions.",
+      "category": "Guide",
+      "originalName": "AI-Prompt-Starter-Pack.pdf",
+      "storedName": "ai-prompt-starter-pack.pdf",
+      "ext": "pdf",
+      "size": 7824,
+      "downloads": 0,
+      "createdAt": "2026-12-17T08:05:00.000Z"
+    },
+    {
+      "id": "res_weekly_reset",
+      "title": "The Weekly Reset Checklist",
+      "description": "A simple 15-minute routine to clear your head, plan the week and prepare for a calmer Monday.",
+      "category": "Checklist",
+      "originalName": "Weekly-Reset-Checklist.pdf",
+      "storedName": "weekly-reset-checklist.pdf",
+      "ext": "pdf",
+      "size": 4670,
+      "downloads": 0,
+      "createdAt": "2026-12-17T08:00:00.000Z"
+    }
+  ]
+}
